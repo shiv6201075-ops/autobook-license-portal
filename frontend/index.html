@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autobook Pro - License Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginPage" class="login-container">
+    <div class="login-card">
+      <h2>🔐 Autobook Pro</h2>
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <div id="loginError" class="error"></div>
+    </div>
+  </div>
+
+  <div id="dashboard" class="dashboard">
+    <div class="header">
+      <h2>Welcome, <span id="userName"></span></h2>
+      <div>
+        <span id="userRole" class="role-badge"></span>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+    
+    <div class="container">
+      <!-- Master Panel -->
+      <div id="masterPanel">
+        <div class="card">
+          <h3>➕ Create Super Seller</h3>
+          <div class="form-row">
+            <input type="text" id="ssName" placeholder="Name">
+            <input type="email" id="ssEmail" placeholder="Email">
+            <input type="password" id="ssPassword" placeholder="Password">
+            <button onclick="createSuperSeller()">Create</button>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3>📊 Master Stats</h3>
+          <div id="masterStats" class="stats-grid"></div>
+        </div>
+        
+        <div class="card">
+          <h3>👥 Super Sellers</h3>
+          <div id="superSellersList"></div>
+        </div>
+        
+        <div class="card">
+          <h3>📋 All Tickets</h3>
+          <div id="ticketsList"></div>
+        </div>
+      </div>
+      
+      <!-- Super Seller Panel -->
+      <div id="superSellerPanel" style="display:none;">
+        <div class="card">
+          <h3>➕ Create Seller</h3>
+          <div class="form-row">
+            <input type="text" id="sellerName" placeholder="Name">
+            <input type="email" id="sellerEmail" placeholder="Email">
+            <input type="password" id="sellerPassword" placeholder="Password">
+            <button onclick="createSeller()">Create</button>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3>📊 My Stats</h3>
+          <div id="superSellerStats" class="stats-grid"></div>
+        </div>
+        
+        <div class="card">
+          <h3>👥 My Sellers</h3>
+          <div id="mySellersList"></div>
+        </div>
+      </div>
+      
+      <!-- Seller Panel -->
+      <div id="sellerPanel" style="display:none;">
+        <div class="card">
+          <h3>🔑 Generate License Keys</h3>
+          <div class="form-row">
+            <input type="number" id="keyCount" value="1">
+            <button onclick="generateKeys()">Generate</button>
+          </div>
+          <div id="generatedKeys" class="keys-box"></div>
+        </div>
+        
+        <div class="card">
+          <h3>📊 My Stats</h3>
+          <div id="sellerStats" class="stats-grid"></div>
+        </div>
+        
+        <div class="card">
+          <h3>🔐 My License Keys</h3>
+          <div id="myKeysList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
